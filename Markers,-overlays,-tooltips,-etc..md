@@ -32,6 +32,14 @@ let chart = Chart(
 ```
 What's also very nice about this, is that since our markers are decoupled from the line layer, we can reuse them on any other kind of layer.
 
+### Layer specific markers
+
+Some layers, depending on how they are implemented, may offer functionality to show markers on their own. Though in most cases the idea is to just notify the user of the layer that an interaction occurred, passing as much data as possible to describe the event, which allows to show easily a marker, but without the layer doing this itself. Some examples:
+
+- `ChartPointsLineTrackerLayer` has a `positionUpdateHandler` closure, to which it passes a `ChartTrackerSelectedChartPoint` instance, which contains the screen location of the intersection, line model where it occurred, etc. `TrackerExample` uses this closure to show markers, which it manages on its own. In SwiftCharts pre-0.6 `ChartPointsLineTrackerLayer` showed these markers itself but this turns to be a little inflexible so it was decided to remove them from the responsibilities of the layer.
+
+- `ChartStackedBarsLayer` has a `tapHandler` to which it passes the selected bar, stack frame view, model data, etc. which allows the user of the layer to position an overlay over it when the bar is tapped. We can see this in use in `StackedBarsExample`.
+
 ### Dynamic markers
 
 SwiftCharts right now doesn't have capabilities to add chart points (or markers & similar, which as was explained before are handled in a similar way) dynamically (this one of the next features that will be implemented though). But: Not everything is lost! - we can add dynamic overlays to the chart with a little improvisation, using directly its content views. As long as we know where to position the overlays (i.e. have an x and y axis at hand from which we can get the screen coordinates) and manage them ourselves everything is fine.
