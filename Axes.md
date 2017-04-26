@@ -98,6 +98,37 @@ Wraps an arbitrary function `f: (Double) -> [ChartAxisLabel]` that's used to gen
 
 Contains a dictionary with fixed mappings `Double: [ChartAxisLabel]`. The main purpose of this is probably backwards compatibility, to map the fixed axis values array to the new api.
 
+## Additional axis model settings
+
+### Padding
+
+We can specify padding, in pt, which is an empty initial space between the leading/trailing border of the inner frame and the start/end of the axis. This of doesn't affect the axis line - only the displayed values. The contents of the chart of course are then "moved" inwards to match the modified axis values (TODO image).
+
+There are several options to fine-tune the padding, in particular in relation with the axis labels. This is the enum code with some inline explanations, which is probably enough to understand how it works:
+
+```swift
+public enum ChartAxisPadding {
+    case label /// Add padding corresponding to half of leading / trailing label sizes
+    case none
+    case fixed(CGFloat) /// Set a fixed padding value
+    case maxLabelFixed(CGFloat) /// Use max of padding value corresponding to .Label and a fixed value
+    case labelPlus(CGFloat) /// Use .Label padding + a fixed value
+}
+```
+
+### Space reservation mode
+
+When a zoomed chart is panned, the labels on the y axis may have different lengths. The space reservation mode determines how we handle these length differences. Here's also the enum with inline explanations should be enough as documentation:
+
+```swift
+public enum AxisLabelsSpaceReservationMode {
+    case minPresentedSize /// Doesn't reserve less space than the min presented label width/height so far
+    case maxPresentedSize /// Doesn't reserve less space than the max presented label width/height so far
+    case fixed(CGFloat) /// Fixed value, ignores labels width/height
+    case current /// Reserves space for currently visible labels
+}
+```
+
 # Axis layer
 
 OK now we have an axis model. What's next? We have to use it to 1. together with the other axes models, compute the chart inner frame, i.e. the space available to display chart points and 2. convert it to an axis layer, which is what we use to initialize the chart layers and also what we have to pass to the chart instance in order to be displayed.
