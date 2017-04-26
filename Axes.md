@@ -118,7 +118,7 @@ public enum ChartAxisPadding {
 
 ### Space reservation mode
 
-When a zoomed chart is panned, the labels on the y axis may have different lengths. The space reservation mode determines how we handle these length differences. Here's also the enum with inline explanations should be enough as documentation:
+When a zoomed chart is panned, the labels on the y axis may have different lengths. The space reservation mode determines how we let the chart inner frame be affected by these length differences. Here's also the enum with inline explanations should be enough as documentation:
 
 ```swift
 public enum AxisLabelsSpaceReservationMode {
@@ -128,6 +128,7 @@ public enum AxisLabelsSpaceReservationMode {
     case current /// Reserves space for currently visible labels
 }
 ```
+For example, `.current` will make the chart resize immediately (during the gesture) when there are deltas in the max length of currently presented labels. `maxPresentedSize` will remember the max length presented so far and fix the reserved width by axis to that, minimizing the inner frame "jumps".
 
 # Axis layer
 
