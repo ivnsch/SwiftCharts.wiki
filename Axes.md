@@ -50,7 +50,7 @@ SwiftCharts provides some implementations of `ChartAxisValuesGenerator`:
 
 This generates values for the visible part of the axis, which are multiples of the passed `multiplier`. For example, a multiplier generator, used in an axis with the start values 0...100, will generate the values 0, 5, 10, 15, etc. When zooming, this generator will simply create a new axis value in the middle between two axis values when they become too far apart (2x the current interval size). For example, if we have an axis with the values 2, 4, 6 and we zoom in 2x, we get the values 2, 3, 4, 5, 6 with this mode. The next time we zoom in 2x, we get 2, 2.5, 3... etc.
 
-### ChartAxisGeneratorMultiplier
+### ChartAxisGeneratorNice
 
 This generator is a subclass of `ChartAxisGeneratorMultiplier` which generates more user friendly numbers when zooming in.
 
@@ -82,11 +82,11 @@ Not meant to be used directly, it holds some useful state, like a cache, so we j
 
 Formats numbers, using a `NumberFormatter`. Extends `ChartAxisLabelsGeneratorBase`.
 
-### ChartAxisLabelsGeneratorNumber
+### ChartAxisLabelsGeneratorNumberSuffix
 
 This generates shortened numbers, with kilo/mega/etc. suffixes. E.g. it displays 1K instead of 1000. Extends `ChartAxisLabelsGeneratorBase`.
 
-### ChartAxisLabelsGeneratorNumber
+### ChartAxisLabelsGeneratorDate
 
 Formats dates, using a `DateFormatter`.
 
