@@ -1,6 +1,6 @@
 An axis can be created with a fixed array of values or generators, which allow more dynamic behaviours. A chart can have an unlimited number of axes on each side (left/bottom/top/right). Here, to understand first the basics, we will focus on charts with one left y-axis and one bottom x-axis. For multiple axes please visit the section TODO.
 
-It's probably helpful to keep in mind, before we start with practical examples, that the axes are entirely decoupled from the chart points. The axes and everything controlled (directly or indirectly) by them (labels, dividers, etc.) don't care about your chart data. If the data happens to be in the axis range, it will be displayed, otherwise it will show somewhere outside of the axis boundaries. The chart points depend on the axes but there's no dependency in the opposite direction.
+It's probably helpful to keep in mind, before we start with practical examples, that the axes are entirely decoupled from the chart points. The axes and everything controlled (directly or indirectly) by them (labels, dividers, etc.) don't care about the chart data. If the data happens to be in the axis range, it will be displayed, otherwise it will show somewhere outside of the axis boundaries.
 
 # Axis model
 
