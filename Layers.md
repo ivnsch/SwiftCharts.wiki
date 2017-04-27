@@ -1,6 +1,8 @@
 The main component to create content in SwiftChart are layers. Layers conform to the protocol [ChartLayer](https://github.com/i-schuetz/SwiftCharts/blob/master/SwiftCharts/Layers/ChartLayer.swift). It's probably helpful to think about layers like view controllers - they manage the model data and the presentation. The chart itself is only a lightweight container that iterates through the layers, calling methods like `chartInitialized` on them, when it's ready to display data, or broadcasting zooming and panning events, which each layer can decide to handle individually (more details about transform handling in TODO).
 
-Everything that is displayed in a chart is part of a layer. The axes as well as the different content types are implemented using layers. Here is a quick diagram of the current layer hierarchy <TODO image>:
+Everything that is displayed in a chart is part of a layer. The axes as well as the different content types are implemented using layers. Here is a quick diagram of the layer hierarchy containing the main layers and some others, to give a rough idea:
+
+![Layer hierarchy](https://github.com/i-schuetz/SwiftCharts/blob/gh-pages/images/Untitled%20Diagram%20(1).png)
 
 ### Rendering, z-order
 
