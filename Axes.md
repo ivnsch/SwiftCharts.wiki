@@ -119,6 +119,12 @@ In this image, for example, we use padding `.label` for both axes, leading and t
 
 ![padding](https://github.com/i-schuetz/SwiftCharts/blob/gh-pages/images/padding.png)
 
+### Clipping
+
+You also can control the presentation of the labels (and other possible content, in case you are using custom axes) by passing a `clipContents` flag to the axis model. Here we see the effect of clipping on the leading adge of an x-axis:
+
+![clipping](https://github.com/i-schuetz/SwiftCharts/blob/gh-pages/images/clipping.png)
+
 ### Space reservation mode
 
 When a zoomed chart is panned, the labels on the y axis may have different lengths. The space reservation mode determines how we let the chart inner frame be affected by these length differences. Here's also the enum with inline explanations should be enough as documentation:
