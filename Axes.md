@@ -124,6 +124,7 @@ In this image, for example, we use padding `.label` for both axes, leading and t
 You also can control the presentation of the labels (and other possible content, in case you are using custom axes) by passing a `clipContents` flag to the axis model. Here we see the effect of clipping on the leading adge of an x-axis:
 
 ![clipping](https://github.com/i-schuetz/SwiftCharts/blob/gh-pages/images/clipping.png)
+
 Of course, when clipping is disabled, the axis value still disappears when the tick (i.e. the center of the label in most cases) goes outside of the visible part of the axis, but this is due to the axis value generator, which generates ticks only for the visible part of the axis (nothing hinders you though of implementing an axis value generator that doesn't do this, but it normally doesn't make sense).
 
 ### Space reservation mode
