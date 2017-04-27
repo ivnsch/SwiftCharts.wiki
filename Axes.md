@@ -102,7 +102,7 @@ Contains a dictionary with fixed mappings `Double: [ChartAxisLabel]`. The main p
 
 ### Padding
 
-We can specify padding, in pt, which is an empty initial space between the leading/trailing border of the inner frame and the start/end of the axis. This of doesn't affect the axis line - only the displayed values. The contents of the chart of course are then "moved" inwards to match the modified axis values (TODO image). Note that padding doesn't stay fixed during zooming or panning, it works like normal axis content, being thus limited only to the non transformed state of the chart.
+We can specify padding, in pt, which is an empty initial space between the leading/trailing border of the inner frame and the start/end of the axis. This of doesn't affect the axis line - only the displayed values. The contents of the chart of course are then "moved" inwards to match the modified axis values. Note that padding doesn't stay fixed during zooming or panning, it works like normal axis content, being thus limited only to the non transformed state of the chart.
 
 There are several options to fine-tune the padding, in particular in relation with the axis labels. This is the enum code with some inline explanations, which is probably enough to understand how it works:
 
@@ -115,6 +115,9 @@ public enum ChartAxisPadding {
     case labelPlus(CGFloat) /// Use .Label padding + a fixed value
 }
 ```
+In this image, for example, we use padding .label for both axes, leading and trailing:
+
+![padding](https://github.com/i-schuetz/SwiftCharts/blob/gh-pages/images/padding.png)
 
 ### Space reservation mode
 
