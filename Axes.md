@@ -125,6 +125,8 @@ You also can control the presentation of the labels (and other possible content,
 
 ![clipping](https://github.com/i-schuetz/SwiftCharts/blob/gh-pages/images/clipping.png)
 
+Of course, when clipping is disabled, the axis value still disappears when the tick (i.e. the center of the label in most cases) goes outside of the visible part of the axis, but this is due to the axis value generator, which generates ticks only for the visible part of the axis (nothing hinders you though of implementing an axis value generator that doesn't do this, but that doesn't make sense in most cases).
+
 ### Space reservation mode
 
 When a zoomed chart is panned, the labels on the y axis may have different lengths. The space reservation mode determines how we let the chart inner frame be affected by these length differences. Here's also the enum with inline explanations should be enough as documentation:
