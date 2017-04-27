@@ -115,7 +115,7 @@ public enum ChartAxisPadding {
     case labelPlus(CGFloat) /// Use .Label padding + a fixed value
 }
 ```
-In this image, for example, we use padding .label for both axes, leading and trailing:
+In this image, for example, we use padding `.label` for both axes, leading and trailing:
 
 ![padding](https://github.com/i-schuetz/SwiftCharts/blob/gh-pages/images/padding.png)
 
