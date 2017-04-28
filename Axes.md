@@ -129,7 +129,7 @@ Of course, when clipping is disabled, the axis value still disappears when the t
 
 ### Space reservation mode
 
-When a zoomed chart is panned, the labels on the y axis may have different lengths. The space reservation mode determines how we let the chart inner frame be affected by these length differences. Here's also the enum with inline explanations should be enough as documentation:
+During a chart transformation (zoom/pan), the labels on the y axis may have different lengths or there may be at times no visible x-axis labels (because they are too far apart and the value generator doesn't generate values in between). The space reservation mode determines how the chart inner frame reacts to this. Here's also the enum with inline explanations should be enough as documentation:
 
 ```swift
 public enum AxisLabelsSpaceReservationMode {
@@ -145,7 +145,7 @@ For example, `.current` will make the chart resize immediately (during the gestu
 
 OK now we have an axis model. What's next? We have to use it to 1. together with the other axes models, compute the chart inner frame, i.e. the space available to display chart points and 2. convert it to an axis layer, which is what we use to initialize the chart layers and also what we have to pass to the chart instance in order to be displayed.
 
-Sounds a bit complicated, but there's a class called `ChartCoordsSpace` which will do this work for us. What we have to do is simply to pass our axis models, together with the chart frame (i.e. the total frame available to display the chart, axes included), and let it generate the axis layers as well as compute the inner frame for us. There are also some additional helpers which make life a little more easier when working with standard axes like one left y-axis and one bottom x-axis. We only have to use `ChartCoordsSpace` directly when working with a non standard axes configuration, like e.g. 2 y-axis (more about this in the [multiple axis section](https://github.com/i-schuetz/SwiftCharts/wiki/Axes/_edit#multiple-axes)).
+Sounds a bit complicated, but there's a class called `ChartCoordsSpace` which will do this work for us. What we have to do is simply to pass our axis models, together with the chart frame (i.e. the total frame available to display the chart, axes included), and let it generate the axis layers as well as compute the inner frame. There are also some additional helpers which make life a little more easier when working with standard configurations like one left y-axis and one bottom x-axis. We only have to use `ChartCoordsSpace` directly when working with a non standard configuration, like e.g. 2 y-axis (more about this in the [multiple axis section](https://github.com/i-schuetz/SwiftCharts/wiki/Axes/_edit#multiple-axes)).
 
 For example, to generate the axes layers and inner frame for a typical left x-axis, bottom y-axis chart we need this:
 
