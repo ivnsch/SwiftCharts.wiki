@@ -28,7 +28,7 @@ It was mentioned before that allowing different types of rendering doesn't cause
 
 The only contra of using `CALayer` is that there's no built in interaction support, so we wouldn't be anymore able to easily create interactive elements e.g. when using `ChartPointsViewsLayer`.
 
-With all this in mind, an hybrid approach could make sense, where we start introducing `CALayer` based chart layers, which can be used in parallel to the rest (which is already the case), and focus on this. `ChartPointsViewsLayer` would be a handy iOS-specific "nice to have" chart layer that can be used when interaction is needed and this is not provided by any other layer. Though it should be possible to get interaction working by implementing optimized touch handling inside the chart layers and providing the option to pass a tap handler to the chart layer instead of to the view itself. This way we probably can entirely ditch `UIView` based layers in the future.
+With all this in mind, an hybrid approach could make sense, where we start introducing `CALayer` based chart layers, which can be used in parallel to the rest (which is already the case), and focus on this. `ChartPointsViewsLayer` would be a handy iOS-specific "nice to have" chart layer that can be used or easy interaction or when people simply feel more comfortable working with `UIView` than `CALayer` (with the cost, of course, that custom charts created this way would not be portable to MacOS).
 
 (Thoughts? Open an issue!)
 
