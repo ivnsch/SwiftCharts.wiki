@@ -1,4 +1,4 @@
-An axis can be created with a fixed array of values or generators, which allow more dynamic behaviours. A chart can have an unlimited number of axes on each side (left/bottom/top/right). Here, to understand first the basics, we will focus on charts with one left y-axis and one bottom x-axis. For multiple axes please visit the section TODO.
+An axis can be created with a fixed array of values or generators, which allow more dynamic behaviours. A chart can have an unlimited number of axes on each side (left/bottom/top/right). Here, to understand first the basics, we will focus on charts with one left y-axis and one bottom x-axis.
 
 It's probably helpful to keep in mind, before we start with more details, that the axes are entirely decoupled from the chart points. The axes don't care about the chart data. If the data happens to be in the axis range, it will be displayed, otherwise it will show somewhere outside of the axis boundaries (clipped, unless explicitly disabled).
 
@@ -145,7 +145,7 @@ For example, `.current` will make the chart resize immediately (during the gestu
 
 OK now we have an axis model. What's next? We have to use it to 1. together with the other axes models, compute the chart inner frame, i.e. the space available to display chart points and 2. convert it to an axis layer, which is what we use to initialize the chart layers and also what we have to pass to the chart instance in order to be displayed.
 
-Sounds a bit complicated, but there's a class called `ChartCoordsSpace` which will do this work for us. What we have to do is simply to pass our axis models, together with the chart frame (i.e. the total frame available to display the chart, axes included), and let it generate the axis layers as well as compute the inner frame for us. There are also some additional helpers which make life a little more easier when working with standard axes like one left y-axis and one bottom x-axis. We only have to use `ChartCoordsSpace` directly when working with a non standard axes configuration, like e.g. 2 y-axis (more about this in TODO).
+Sounds a bit complicated, but there's a class called `ChartCoordsSpace` which will do this work for us. What we have to do is simply to pass our axis models, together with the chart frame (i.e. the total frame available to display the chart, axes included), and let it generate the axis layers as well as compute the inner frame for us. There are also some additional helpers which make life a little more easier when working with standard axes like one left y-axis and one bottom x-axis. We only have to use `ChartCoordsSpace` directly when working with a non standard axes configuration, like e.g. 2 y-axis (more about this in the [multiple axis section](https://github.com/i-schuetz/SwiftCharts/wiki/Axes/_edit#multiple-axes)).
 
 For example, to generate the axes layers and inner frame for a typical left x-axis, bottom y-axis chart we need this:
 
@@ -168,4 +168,10 @@ Finally, if we want the axis to be rendered, we have to pass the axis layer to t
 
 Note that when you don't pass an axis layer, the space will still be reserved. The reason of this is that the inner frame, as well as the edges of other axes were already computed by `ChartCoordsSpace`. The easiest way at the moment to not reserve space for an axis is to pass an axis model that's effectively empty and ensure that all the related spacing settings in `ChartSettings` are 0. A detailed list of these steps can be found in [this issue](https://github.com/i-schuetz/SwiftCharts/issues/206).
 
+# Multiple axes
 
+![multiaxis](https://github.com/i-schuetz/SwiftCharts/blob/gh-pages/images/multaxes.png)
+
+[Example](https://github.com/i-schuetz/SwiftCharts/blob/master/Examples/Examples/MultipleAxesExample.swift)
+
+TODO text
