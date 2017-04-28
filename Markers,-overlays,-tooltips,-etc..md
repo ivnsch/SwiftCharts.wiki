@@ -1,6 +1,6 @@
 SwiftCharts doesn't have anything specific for markers or similar because it doesn't need it. We can display any kind of views on the chart as long as we have a domain position that can be referenced. These views can represent actual data points or be markers - it doesn't matter.
 
-The easiest and most flexible way to produce markers is using `ChartPointsViewsLayer`, which is the same generic layer that we use to display chart points as `UIView`s. The basic function of this layer is to transform chart points in `UIView`s that will be placed in the content view. 
+The easiest and most flexible way to produce markers is using `ChartPointsViewsLayer`, which is the same generic layer that we use to display chart points as `UIView`s. The basic function of this layer is to transform chart points in `UIView`s that will be placed in chart. 
 
 Say that we have a line and want to display some circles over its data points. We don't have to touch the line layer - we just create a `ChartPointsViewsLayer` dedicated to generate these circles, to which we pass the same chart points which we passed to the line layer:
 
