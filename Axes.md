@@ -1,4 +1,4 @@
-An axis can be created with a fixed array of values or generators, which allow more dynamic behaviours. A chart can have an unlimited number of axes on each side (left/bottom/top/right).
+An axis can be created with a fixed array of values or generators, which allow more dynamic behaviours. A chart can have an [unlimited number of axes](https://github.com/i-schuetz/SwiftCharts/wiki/Axes#multiple-axes) on each side (left/bottom/top/right).
 
 It's probably helpful to keep in mind, before we start with more details, that the axes are entirely decoupled from the chart points. The axes don't care about the chart data. If the data happens to be in the axis range, it will be displayed, otherwise it will show somewhere outside of the axis boundaries (clipped, unless explicitly disabled).
 
