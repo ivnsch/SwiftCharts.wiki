@@ -16,8 +16,19 @@ In most cases you don't have to worry about this, though, if you just use the la
 
 You of course can implement your own layers if you need a special kind of chart or high-level functionality not currently supported by SwiftCharts. An example of functionality where it would make sense to create a new layer would be a crosshair for the scatter chart. This requires special logic, and possibly state (e.g. a quadtree to optimize the search behaviour), which involves all the chart points. Things where you don't need a new layer, on the other side, is for example to customize the appearance or interactivity of individual chart points. In most of these cases you only have to use `ChartPointsViewsLayer` with a custom view generator or customize / extend one of the existing layers. The exact layer class you have to extend depends on your requirements. Looking at the existing layers is probably a good guide to figure this out.
 
+### Side note / outlook
 
+It was mentioned before that allowing different types of rendering doesn't cause a lot of problems, but for diverse reasons a switch to a `CALayer`-only api seems still meaningful:
 
+- It would facilitate making the library compatible with MacOS.
+- If would make the library more consistent and simpler, by focusing only on one type of rendering.
+- It would have better performance.
+- There's really no reason to draw using core graphics directly on the chart's view, all this can be accomplished using `CALayer`, with better performance + animations.
+- It would make the z-ordering more predictable.
 
+The only contra of using `CALayer` is that there's no built in interaction support, so we wouldn't be anymore able to easily create interactive elements e.g. when using `ChartPointsViewsLayer`.
 
+With all this in mind, an hybrid approach could make sense, where we start introducing `CALayer` based chart layers, which can be used in parallel to the rest (which is already the case), and focus on this. `ChartPointsViewsLayer` would be a handy iOS-specific "nice to have" chart layer that can be used when interaction is needed and this is not provided by any other layer. Though it should be possible to get interaction working by implementing optimized touch handling inside the chart layers and providing the option to pass a tap handler to the chart layer instead of to the view itself. This way we probably can entirely ditch `UIView` based layers in the future.
+
+(Thoughts? Open an issue!)
 
