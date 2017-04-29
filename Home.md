@@ -12,6 +12,8 @@ Welcome to the SwiftCharts wiki!
 
 ## Chart types / layers
 
+[Lines](https://github.com/i-schuetz/SwiftCharts/wiki/Lines)
+
 [Bars](https://github.com/i-schuetz/SwiftCharts/wiki/Bars)
 
 More items coming soon!
