@@ -22,6 +22,14 @@ Besides of the bars models and some other self explanatory parameters, we can pa
 
 * `viewGenerator`: This is in case you want to generate your own custom views for bars. This was added in `0.6`, which makes the alternative usage of `ChartPointsViewsLayer` to display bars in most cases unnecessary.
 
+### Bar labels
+
+All the bar layers are focused only on displaying bars. To add labels you can use either a separate `ChartPointsViewsLayer`, to which you have to pass an array of chart points representing the edges of the bars where the labels should be placed (like it's done in [+/- example](https://github.com/i-schuetz/SwiftCharts/blob/master/Examples/Examples/BarsPlusMinusAndLinesExample.swift)), or [GroupedBarsCompanionLayer](https://github.com/i-schuetz/SwiftCharts/blob/master/SwiftCharts/Layers/GroupedBarsCompanionsLayer.swift) when working with grouped bars (it currently requires the bars to be grouped and stacked, though this should be fixed as the stacked requirement isn't necessary. You can in the meantime model your grouped bars as grouped and stacked with only 1 stack frame). More about `GroupedBarsCompanionsLayer` in TODO.
+
+
+
+
+
 
 
 
