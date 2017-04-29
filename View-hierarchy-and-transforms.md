@@ -53,4 +53,6 @@ chartPointsLayer.customTransformer = {(model, view, layer) -> Void in
 
 As you can see, only the y position is updated according to the current transform, while x stays fixed at the right border of the inner frame.
 
+## Making the chart scrollable
 
+Sometimes you want to start the chart with a larger inner frame than the space available in the screen. This is currently only possible by setting an initial zoom level. When working with certain layers, like bars, you will have to do some calculations to set initial dimensions that are smaller than intended and achieve their intended size by being multiplied by the chart's initial zoom level.
