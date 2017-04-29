@@ -1,6 +1,6 @@
-Single, plain bars
+# Single, plain bars
 
-To work with single bars, it's possible to use `ChartBarsLayer` as well as `ChartPointsViewsLayer`. It's of course recommended to use the dedicated bars layers but you may situations sometimes where you need more flexibility and decide to create them just as generic views, using `ChartPointsViewsLayer`. 
+To work with single bars, it's possible to use `ChartBarsLayer` as well as `ChartPointsViewsLayer`. It's of course recommended to use the dedicated bars layers but you may find situations sometimes where you need more flexibility and decide to create them just as generic views, using `ChartPointsViewsLayer`. 
 
 [Bars example](https://github.com/i-schuetz/SwiftCharts/blob/master/Examples/Examples/BarsExample.swift) uses custom views instead of a dedicated bars layer just for demonstrative purposes. [Bars +/- example](https://github.com/i-schuetz/SwiftCharts/blob/master/Examples/Examples/BarsPlusMinusAndLinesExample.swift) uses a dedicated bars layer, to which it passes the +/- parts of the bars as individual bars (the gap in the middle is done by creating a white overlay using `ChartPointsViewsLayer`:
 
