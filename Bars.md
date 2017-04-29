@@ -60,14 +60,12 @@ Parameters:
 
 2. Spacing + fixed bar width: you pass `barSpacing`, `groupSpacing` as well as `barWidth`. The available space in the chart is ignored.
 
-**Note** that the only way to currently set a larger view that currently visible, i.e. make the chart scrollable, is via zooming. When working with bars, you will have to do some calculations to set an initial bar width (or height for horizontal bars) and spacing settings which are smaller than the intended ones. More exactly, bar width and settings have to be initalized to be `intended width` / `initial zoom level`.
-
 # Grouped, stacked bars
 
 For grouped and stacked bars there's (surprise!) `ChartGroupedStackedBarsLayer`. There's nothing to say about this layer that can't be inferred from reading about the layers above, as it's only the sum of all features already described.
 
 
+## Making the chart scrollable
 
-
-
+See [view hierachy and transforms](https://github.com/i-schuetz/SwiftCharts/wiki/View-hierarchy-and-transforms#making-the-chart-scrollable).
 
