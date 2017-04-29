@@ -30,11 +30,11 @@ All the bar layers are focused only on displaying bars. To add labels you can us
 
 To display stacked bars we use `ChartStackedBarsLayer`. It's also possible to use `ChartGroupedStackedBarsLayer` with groups containing only 1 bar, in case you want to keep your implementation generic, prepared for possible future scenarios where you need both.
 
-`ChartStackedBarsLayer` is structured similarly to `ChartBarsLayer`, except of course that it has additional functionality to manage stack frames inside the bars. As models we use `ChartStackedBarModel`, which extends `ChartBarModel` from `ChartBarsLayer`. Here instead of passing `axisValue1` and `axisValue2`, we pass `start` (which stands basically for `axisValue1` and an array of `ChartStackedBarItemModel`, which represent the stack frames inside the bar. A `ChartStackedBarItemModel` has `quantity` and a `color`. `quantity` is simply the "length" of the frame in the bar, in domain coordinates. E.g. in the following chart:
+`ChartStackedBarsLayer` is structured similarly to `ChartBarsLayer`, except of course that it has additional functionality to manage stack frames inside the bars. As models we use `ChartStackedBarModel`, which extends `ChartBarModel` from `ChartBarsLayer`. Here instead of passing `axisValue1` and `axisValue2`, we pass `start` (which stands basically for `axisValue1`) and an array of `ChartStackedBarItemModel`, which represent the stack frames inside the bar. A `ChartStackedBarItemModel` has `quantity` and a `color`. `quantity` is simply the "length" of the frame in the bar, in domain coordinates. E.g. in the following chart:
 
 ![stacked](https://github.com/i-schuetz/SwiftCharts/blob/master/Screenshots/IMG_1330.PNG)
 
-The first bar model, from left to right, has 4 `ChartStackedBarItemModel`. The first `ChartStackedBarItemModel` is gray and a `quantity` of 20. The second is blue and has a `quantity` of 60 (80-20) and so on.
+The first bar model, from left to right, has 4 `ChartStackedBarItemModel`s. The first `ChartStackedBarItemModel` is gray and has a `quantity` of 20. The second is blue and has a `quantity` of 60 (remember, this is the length of the frame, not the y position).
 
 Similarly to `ChartBarsLayer` it's also possible to pass a selection handler, with provides data like the selected bar and stack frame, including the views, such that it's possible to show info overlays or animate the bars as well as individual stack frames. See [stacked bars example](https://github.com/i-schuetz/SwiftCharts/blob/master/Examples/Examples/StackedBarsExample.swift) (to which screenshot above belongs) for this.
 
