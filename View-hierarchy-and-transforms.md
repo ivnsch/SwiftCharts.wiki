@@ -71,7 +71,9 @@ Only y axis can be zoomed / panned.
 
 ## Making the chart scrollable
 
-Sometimes you want to start the chart with a larger inner frame than the space available in the screen. This is currently only possible by setting an initial zoom level. When working with certain layers, like bars, you will have to do some calculations to set initial dimensions that are smaller than intended and achieve their intended size by being multiplied by the chart's initial zoom level.
+Sometimes you want to start the chart with a larger inner frame than the space available in the screen. This is currently only possible by setting an initial zoom level. When working with certain layers, like bars, you will have to do some calculations to set initial dimensions that are smaller than intended and achieve their intended size by being multiplied by the chart's initial zoom level. 
+
+A task to improve this can be found [here](https://github.com/i-schuetz/SwiftCharts/projects/2).
 
 ## Elastic zooming and panning (state: "alpha")
 
