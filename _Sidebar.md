@@ -20,17 +20,13 @@
 
 ## [View hierarchy and transforms](https://github.com/i-schuetz/SwiftCharts/wiki/View-hierarchy-and-transforms)
 
-[ChartPointsViewsLayer transform modes](ChartPointsViewsLayer transform modes)
+[ChartPointsViewsLayer transform modes](https://github.com/i-schuetz/SwiftCharts/wiki/View-hierarchy-and-transforms#chartpointsviewslayer-transform-modes)
 
 [Axis locking](https://github.com/i-schuetz/SwiftCharts/wiki/View-hierarchy-and-transforms#axis-locking)
 
 [Making chart scrollable](https://github.com/i-schuetz/SwiftCharts/wiki/View-hierarchy-and-transforms#making-the-chart-scrollable)
 
 ## [Markers, overlays](https://github.com/i-schuetz/SwiftCharts/wiki/Markers,-overlays,-tooltips,-etc.)
-
-[Axis locking](https://github.com/i-schuetz/SwiftCharts/wiki/View-hierarchy-and-transforms#axis-locking)
-
-[Axis locking](https://github.com/i-schuetz/SwiftCharts/wiki/View-hierarchy-and-transforms#axis-locking)
 
 # Chart types / layers
 
