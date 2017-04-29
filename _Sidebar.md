@@ -6,8 +6,6 @@
 
 [Custom layers](https://github.com/i-schuetz/SwiftCharts/wiki/Layers#custom-layers)
 
-[Side note / outlook](https://github.com/i-schuetz/SwiftCharts/wiki/Layers#side-note--outlook)
-
 ## [Axes](https://github.com/i-schuetz/SwiftCharts/wiki/Axes)
 
 [Axis model](https://github.com/i-schuetz/SwiftCharts/wiki/Axes#axis-model)
