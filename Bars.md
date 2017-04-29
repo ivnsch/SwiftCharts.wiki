@@ -28,7 +28,7 @@ All the bar layers are focused only on displaying bars. To add labels you can us
 
 # Single, stacked bars
 
-To display stacked bars we use `ChartStackedBarsLayer`. It's also possible to use `ChartGroupedStackedBarsLayer` with groups containing only 1 bar, in case you want to keep your implementation generic prepared for possible future scenarios where you need both.
+To display stacked bars we use `ChartStackedBarsLayer`. It's also possible to use `ChartGroupedStackedBarsLayer` with groups containing only 1 bar, in case you want to keep your implementation generic, prepared for possible future scenarios where you need both.
 
 `ChartStackedBarsLayer` is structured similarly to `ChartBarsLayer`, except of course that it has additional functionality to manage stack frames inside the bars. As models we use `ChartStackedBarModel`, which extends `ChartBarModel` from `ChartBarsLayer`. Here instead of passing `axisValue1` and `axisValue2`, we pass `start` (which stands basically for `axisValue1` and an array of `ChartStackedBarItemModel`, which represent the stack frames inside the bar. A `ChartStackedBarItemModel` has `quantity` and a `color`. `quantity` is simply the "length" of the frame in the bar, in domain coordinates. E.g. in the following chart:
 
@@ -40,7 +40,7 @@ Similarly to `ChartBarsLayer` it's also possible to pass a selection handler, wi
 
 # Grouped, plain bars
 
-For grouped plain bars you need `ChartGroupedPlainBarsLayer`. It's also possible to use `ChartGroupedStackedBarsLayer` with stack frames containing only 1 item, in case you want to keep your implementation generic and prepared for possible future scenarios where you need both.
+For grouped plain bars you need `ChartGroupedPlainBarsLayer`. It's also possible to use `ChartGroupedStackedBarsLayer` with stack frames containing only 1 item, in case you want to keep your implementation generic, prepared for possible future scenarios where you need both.
 
 This layer has the same features that can be found in [plain bars layer](https://github.com/i-schuetz/SwiftCharts/wiki/Bars/_edit#single-stacked-bars) + grouping capabilities.
 
