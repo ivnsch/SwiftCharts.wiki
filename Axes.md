@@ -229,3 +229,7 @@ let xHighAxes = coordsSpace.xHighAxesLayers
 Now you have the axis layers, which contain the axes that you need to initialize the chart layers, in the same way as it's done when working with single axes.
 
 Here's a full [example](https://github.com/i-schuetz/SwiftCharts/blob/master/Examples/Examples/MultipleAxesExample.swift).
+
+# Transform axis locking
+
+See [View hierarchy and transforms] https://github.com/i-schuetz/SwiftCharts/wiki/View-hierarchy-and-transforms#making-the-chart-scrollable
