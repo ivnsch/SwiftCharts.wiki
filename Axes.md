@@ -162,6 +162,18 @@ public enum AxisLabelsSpaceReservationMode {
 ```
 For example, `.current` will make the chart resize immediately (during the gesture) when there are deltas in the max length of currently presented labels. `maxPresentedSize` will remember the max length presented so far and fix the reserved width by axis to that, minimizing the inner frame "jumps".
 
+### Other settings
+
+#### Label rotation
+
+You can specify a label rotation in the `ChartLabelSettings` instance that's passed to the label generator or fixed axis values array. You can set a different rotation for individual labels, if for some reason this was necessary.
+
+#### Showing images or other views
+
+In some cases you may want to show something different than text as axis labels, or maybe together with the labels. The axis layers provided by SwiftCharts have the suffix "default" for a reason - you can implement your custom layers that render whatever you want, which have to conform to the `ChartAxisLayer` protocol (Note: this protocol currently is coupled with `ChartAxisLabelsGenerator` but this shouldn't be the case. If you need to implement custom axes and this is a problem please open an issue!).
+
+Implementing a custom axis layer may be an interesting task, in particular if it can be added to SwiftCharts to provide such functionality in the future, but there's also a slightly easier way. You can use `ChartPointsViewsLayer` to generate views for the axis values as if they were chart points. In order for this to work, you have to disable the clipping of the inner frame (`ChartSettings.clipInnerFrame`). For it to work with zooming and panning you need a more complex approach, but it's still possible. For more details, see this [issue](https://github.com/i-schuetz/SwiftCharts/issues/233).
+
 # Axis layer
 
 OK now we have an axis model. What's next? We have to use it to 1. together with the other axes models, compute the chart inner frame, i.e. the space available to display chart points and 2. convert it to an axis layer, which is what we use to initialize the chart layers and also what we have to pass to the chart instance in order to be displayed.
