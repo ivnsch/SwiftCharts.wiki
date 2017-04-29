@@ -30,5 +30,5 @@ The only contra of using `CALayer` is that there's no built in interaction suppo
 
 With all this in mind, an hybrid approach could make sense, where we start introducing `CALayer` based chart layers, which can be used in parallel to the rest (which is already the case), and focus on this. `ChartPointsViewsLayer` would be a handy iOS-specific "nice to have" chart layer that can be used for easy interaction or when people simply feel more comfortable working with `UIView` than `CALayer` (with the cost, of course, that custom charts created this way would not be portable to MacOS).
 
-(Thoughts? Open an issue!)
+(Thoughts? Open an issue! There's also a [task](https://github.com/i-schuetz/SwiftCharts/projects/2) in the "improvements" project now for this).
 
