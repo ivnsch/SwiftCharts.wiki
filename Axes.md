@@ -199,7 +199,9 @@ ChartPointsLineLayer(xAxis: xAxisLayer.axis, yAxis: yAxisLayer.axis, lineModels:
 
 Finally, if we want the axis to be rendered, we have to pass the axis layer to the chart's layers array. This isn't required logic-wise. The chart doesn't know anything about axes, it just sees layers that have to be rendered.
 
-Note that when you don't pass an axis layer, the space will still be reserved. The reason of this is that the inner frame, as well as the edges of other axes were already computed by `ChartCoordsSpace`. The easiest way at the moment to not reserve space for an axis is to pass an axis model that's effectively empty and ensure that all the related spacing settings in `ChartSettings` are 0. A detailed list of these steps can be found in [this issue](https://github.com/i-schuetz/SwiftCharts/issues/206).
+#### Hiding an axis layer
+
+From the above follows, that to hide an axis you simply have to not pass its layer to the chart's layers array. Depending on how we define "hiding", this may be not entirely true, as the space will still be reserved. The reason of this is that the inner frame, as well as the edges of other axes were already computed by `ChartCoordsSpace`. The easiest way at the moment to not reserve space for an axis is to pass an axis model that's effectively empty and ensure that all the related spacing settings in `ChartSettings` are 0. A detailed list of these steps can be found in [this issue](https://github.com/i-schuetz/SwiftCharts/issues/206).
 
 # Multiple axes
 
