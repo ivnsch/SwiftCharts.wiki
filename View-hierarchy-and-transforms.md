@@ -55,7 +55,7 @@ As you can see, only the y position is updated according to the current transfor
 
 ## Axis locking
 
-There are different modes to configure zooming an panning, that can be set in `ChartSettings.zoomPan`:
+There are different modes to configure how to process the zooming an panning gesture, in relation to the axes. This can be set in `ChartSettings.zoomPan`:
 
 #### `max`
 This mode locks the transform to the axis with the max. delta. The chart will be zoomed/panned either along the x axis *or* y axis. This is probably what you want to use in most cases.
