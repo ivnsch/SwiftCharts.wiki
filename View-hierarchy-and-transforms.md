@@ -72,3 +72,7 @@ Only y axis can be zoomed / panned.
 ## Making the chart scrollable
 
 Sometimes you want to start the chart with a larger inner frame than the space available in the screen. This is currently only possible by setting an initial zoom level. When working with certain layers, like bars, you will have to do some calculations to set initial dimensions that are smaller than intended and achieve their intended size by being multiplied by the chart's initial zoom level.
+
+## Elastic zooming and panning (state: "alpha")
+
+This can be set with `ChartSettings.zoomPan`. If true the chart will not stop zooming/panning at the respective limits, but continue normally and return to limits when the gesture stops. Implementation needs improvement though, sometimes doesn't work correctly,
