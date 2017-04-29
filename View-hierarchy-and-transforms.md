@@ -53,6 +53,22 @@ chartPointsLayer.customTransformer = {(model, view, layer) -> Void in
 
 As you can see, only the y position is updated according to the current transform, while x stays fixed at the right border of the inner frame.
 
+## Axis locking
+
+There are different modes to configure zooming an panning, that can be set in `ChartSettings.zoomPan`:
+
+#### `max`
+This mode locks the transform to the axis with the max. delta. The chart will be zoomed/panned either along the x axis *or* y axis. This is probably what you want to use in most cases.
+
+#### `both`
+Zoom and pan of both axes will be derived directly from the gesture. Both can change at the same time. This is how zooming and panning usually works outside of charts, e.g. in images.
+
+#### `onlyX`
+Only x axis can be zoomed / panned.
+
+#### `onlyY`
+Only y axis can be zoomed / panned.
+
 ## Making the chart scrollable
 
 Sometimes you want to start the chart with a larger inner frame than the space available in the screen. This is currently only possible by setting an initial zoom level. When working with certain layers, like bars, you will have to do some calculations to set initial dimensions that are smaller than intended and achieve their intended size by being multiplied by the chart's initial zoom level.
