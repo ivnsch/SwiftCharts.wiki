@@ -26,8 +26,47 @@ Besides of the bars models and some other self explanatory parameters, we can pa
 
 All the bar layers are focused only on displaying bars. To add labels you can use either a separate `ChartPointsViewsLayer`, to which you have to pass an array of chart points representing the edges of the bars where the labels should be placed (like it's done in [+/- example](https://github.com/i-schuetz/SwiftCharts/blob/master/Examples/Examples/BarsPlusMinusAndLinesExample.swift)), or [GroupedBarsCompanionLayer](https://github.com/i-schuetz/SwiftCharts/blob/master/SwiftCharts/Layers/GroupedBarsCompanionsLayer.swift) when working with grouped bars (it currently requires the bars to be grouped and stacked, though this should be fixed as the stacked requirement isn't necessary. You can in the meantime model your grouped bars as grouped and stacked with only 1 stack frame). More about `GroupedBarsCompanionsLayer` in TODO.
 
+# Single, stacked bars
 
-TODO stacked, grouped bars
+To display stacked bars we use `ChartStackedBarsLayer`. It's also possible to use `ChartGroupedStackedBarsLayer` with groups containing only 1 bar, in case you want to keep your implementation generic prepared for possible future scenarios where you need both.
+
+`ChartStackedBarsLayer` is structured similarly to `ChartBarsLayer`, except of course that it has additional functionality to manage stack frames inside the bars. As models we use `ChartStackedBarModel`, which extends `ChartBarModel` from `ChartBarsLayer`. Here instead of passing `axisValue1` and `axisValue2`, we pass `start` (which stands basically for `axisValue1` and an array of `ChartStackedBarItemModel`, which represent the stack frames inside the bar. A `ChartStackedBarItemModel` has `quantity` and a `color`. `quantity` is simply the "length" of the frame in the bar, in domain coordinates. E.g. in the following chart:
+
+![stacked](https://github.com/i-schuetz/SwiftCharts/blob/master/Screenshots/IMG_1330.PNG)
+
+The first bar model, from left to right, has 4 `ChartStackedBarItemModel`. The first `ChartStackedBarItemModel` is gray and a `quantity` of 20. The second is blue and has a `quantity` of 60 (80-20) and so on.
+
+Similarly to `ChartBarsLayer` it's also possible to pass a selection handler, with provides data like the selected bar and stack frame, including the views, such that it's possible to show info overlays or animate the bars as well as individual stack frames. See [stacked bars example](https://github.com/i-schuetz/SwiftCharts/blob/master/Examples/Examples/StackedBarsExample.swift) (to which screenshot above belongs) for this.
+
+# Grouped, plain bars
+
+For grouped plain bars you need `ChartGroupedPlainBarsLayer`. It's also possible to use `ChartGroupedStackedBarsLayer` with stack frames containing only 1 item, in case you want to keep your implementation generic and prepared for possible future scenarios where you need both.
+
+This layer has the same features that can be found in [plain bars layer](https://github.com/i-schuetz/SwiftCharts/wiki/Bars/_edit#single-stacked-bars) + grouping capabilities.
+
+## Dimensions / spacing settings
+
+Parameters:
+
+`barSpacing`: Spacing between bars in a group, in pt.
+
+`groupSpacing`: Spacing between groups, in pt.
+
+`barWidth`: Width (or height in case of horizontal bars) of the bars.
+
+`ChartGroupedPlainBarsLayer` offers 2 ways to setup the dimensions/spacing, via different initializers:
+
+1. In terms of only spacing: you pass only `barSpacing` and `groupSpacing`. `barWidth` is derived from this and the available chart space.
+
+2. Spacing + fixed bar width: you pass `barSpacing`, `groupSpacing` as well as `barWidth`. The available space in the chart is ignored.
+
+**Note** that the only way to currently set a larger view that currently visible, i.e. make the chart scrollable, is via zooming. When working with bars, you will have to do some calculations to set an initial bar width (or height for horizontal bars) and spacing settings which are smaller than the intended ones. More exactly, bar width and settings have to be initalized to be `intended width` / `initial zoom level`.
+
+# Grouped, stacked bars
+
+For grouped and stacked bars there's (surprise!) `ChartGroupedStackedBarsLayer`. There's nothing to say about this layer that can't be inferred from reading about the layers above, as it's only the sum of all features already described.
+
+
 
 
 
