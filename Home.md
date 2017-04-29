@@ -16,4 +16,4 @@ Welcome to the SwiftCharts wiki!
 
 [Bars](https://github.com/i-schuetz/SwiftCharts/wiki/Bars)
 
-More items coming soon!
+More entries coming soon!
