@@ -191,8 +191,29 @@ Note that when you don't pass an axis layer, the space will still be reserved. T
 
 # Multiple axes
 
+To work with multiple axes you have to use multiple [layers](https://github.com/i-schuetz/SwiftCharts/wiki/Layers) and pass to each layer the x and y axis it should use. For example, while to display a chart with 3 lines using the same domain (i.e. a single x and y axis) you would use only one line layer, to add a second y axis and have one of the lines referencing it, you would create a new line layer, which would be initialized with this second y axis instead of the other and the line you want to use it.
+
+So far it's cleared how to create content layers when we have the axes, but how to we create the axes? How do we transform our axis models into axis layers, that will be positioned where we want? This is where the more explicit way to use `ChartCoordsSpace` comes into play, where we can pass arrays of axis models, instead of only one x and y axis:
+
+```swift
+ChartCoordsSpace(chartSettings: chartSettings, chartSize: viewFrame.size, yLowModels: yLowModels, yHighModels: yHighModels, xLowModels: xLowModels, xHighModels: xHighModels)
+```
+
+The mapping of the arrays and positions in these and the actual position of the axes on the screen can be viewed in the following image:
+
 ![multiaxis](https://github.com/i-schuetz/SwiftCharts/blob/gh-pages/images/multaxes.png)
 
-[Example](https://github.com/i-schuetz/SwiftCharts/blob/master/Examples/Examples/MultipleAxesExample.swift)
+To retrieve the generated axis layers from the `ChartCoordsSpace`'s result (the returned object from above initializer), you use the same indices you used for the axis models, on the following arrays:
 
-TODO text
+```swift
+let yLowAxes = coordsSpace.yLowAxesLayers
+let yHighAxes = coordsSpace.yHighAxesLayers
+let xLowAxes = coordsSpace.xLowAxesLayers
+let xHighAxes = coordsSpace.xHighAxesLayers
+```
+
+Now you have the axis layers, which contain the axes that you need to initialize the chart layers, in the same way as it's done when working with single axes.
+
+Here's a full [example](https://github.com/i-schuetz/SwiftCharts/blob/master/Examples/Examples/MultipleAxesExample.swift).
+
+Admittedly this api is a bit "low level" and could be made more user friendly. There's really no reason to expose the `ChartCoordsSpace` step (or the related helpers when working with single axes) to the user of the chart. There's clearly a need for a nicer to use and safer abstraction layer. These thoughts belongs to a major task in which the complete external api of SwiftCharts should be improved prioritizing the point of view of the users of the library rather than (often carelessly) exposing a lot of things to keep it as flexible as possible. The main idea here is to create an abstraction layer over the existing functionality and allow users to use that or continue working with the current api, in case the layer provide benefits that are not possible with the former.
