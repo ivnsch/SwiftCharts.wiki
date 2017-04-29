@@ -232,4 +232,4 @@ Here's a full [example](https://github.com/i-schuetz/SwiftCharts/blob/master/Exa
 
 # Transform axis locking
 
-See [View hierarchy and transforms] https://github.com/i-schuetz/SwiftCharts/wiki/View-hierarchy-and-transforms#making-the-chart-scrollable
+See [View hierarchy and transforms](https://github.com/i-schuetz/SwiftCharts/wiki/View-hierarchy-and-transforms#making-the-chart-scrollable)
