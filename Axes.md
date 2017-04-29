@@ -98,11 +98,32 @@ Wraps an arbitrary function `f: (Double) -> [ChartAxisLabel]` that's used to gen
 
 Contains a dictionary with fixed mappings `Double: [ChartAxisLabel]`. The main purpose of this is probably backwards compatibility, to map the fixed axis values array to the new api.
 
-## Additional axis model settings
+## Settings
 
-### Padding
+There are global axis settings, which are in `ChartSettings`, and individual axis settings, which are passed to the axis models.
 
-We can specify padding, in pt, which is an empty initial space between the leading/trailing border of the inner frame and the start/end of the axis. This of doesn't affect the axis line - only the displayed values. The contents of the chart of course are then "moved" inwards to match the modified axis values. Note that padding doesn't stay fixed during zooming or panning, it works like normal axis content, being thus limited only to the non transformed state of the chart.
+### Global axis settings ([ChartSettings](https://github.com/i-schuetz/SwiftCharts/blob/master/SwiftCharts/Chart.swift#L12))
+
+![axisettings](https://github.com/i-schuetz/SwiftCharts/blob/gh-pages/images/axissettings%20(1).png)
+
+1. `labelsToAxisSpacingY`
+2. `labelsToAxisSpacingX`
+3. `labelsSpacing`
+4. `axisTitleLabelsToLabelsSpacing`
+5. `spacingBetweenAxesY`
+6. `spacingBetweenAxesX`
+
+Additionally, with `axisStrokeWidth` it's possible to define the stroke width of the axes.
+
+### Individual axis settings ([ChartAxisModel](https://github.com/i-schuetz/SwiftCharts/blob/master/SwiftCharts/Axis/ChartAxisModel.swift))
+
+#### Line color
+
+Sets the line color of the axis
+
+#### Padding
+
+Empty initial space in pt between the leading/trailing border of the inner frame and the start/end of the axis. This of doesn't affect the axis line - only the displayed values. The contents of the chart of course are then "moved" inwards to match the modified axis values. Note that padding doesn't stay fixed during zooming or panning, it works like normal axis content, being thus limited only to the non transformed state of the chart.
 
 There are several options to fine-tune the padding, in particular in relation with the axis labels. This is the enum code with some inline explanations, which is probably enough to understand how it works:
 
@@ -119,7 +140,7 @@ In this image, for example, we use padding `.label` for both axes, leading and t
 
 ![padding](https://github.com/i-schuetz/SwiftCharts/blob/gh-pages/images/padding.png)
 
-### Clipping
+#### Clipping
 
 You also can control the presentation of the labels (and other possible content, in case you are using custom axes) by passing a `clipContents` flag to the axis model. Here we see the effect of clipping on the leading adge of an x-axis:
 
@@ -127,7 +148,7 @@ You also can control the presentation of the labels (and other possible content,
 
 Of course, when clipping is disabled, the axis value still disappears when the tick (i.e. the center of the label in most cases) goes outside of the visible part of the axis, but this is due to the axis value generator, which generates ticks only for the visible part of the axis (nothing hinders you though of implementing an axis value generator that doesn't do this, but it normally doesn't make sense).
 
-### Space reservation mode
+#### Space reservation mode
 
 During a chart transformation (zoom/pan), the labels on the y axis may have different lengths or there may be at times no visible x-axis labels (because they are too far apart and the value generator doesn't generate values in between). The space reservation mode determines how the chart inner frame reacts to this. Here's also the enum with inline explanations should be enough as documentation:
 
