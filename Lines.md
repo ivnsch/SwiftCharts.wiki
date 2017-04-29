@@ -36,4 +36,4 @@ The tracer doesn't shows any overlays itself. It notifies you with the current i
 
 ### Tracer interpolation
 
-The tracer interpolates between the chart points. If you have a chart point at (2, 2) and another at (3, 2), when you move the tracer between these points you will get updates for (2,1, 2), (2,11, 2) and so on. Snapping currently has to be implemented in the position update handler, by fixing the overlays to the position of the chart points.
+The tracer interpolates between the chart points. If you have a chart point at (2, 2) and another at (3, 2), when you move the tracer between these points you will get updates for (2,1, 2), (2,11, 2) and so on. Snapping currently has to be implemented externally, in the position update handler, by fixing the overlays to the position of the chart points.
