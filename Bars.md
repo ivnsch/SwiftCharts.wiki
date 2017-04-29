@@ -65,7 +65,7 @@ Parameters:
 For grouped and stacked bars there's (surprise!) `ChartGroupedStackedBarsLayer`. There's nothing to say about this layer that can't be inferred from reading about the layers above, as it's only the sum of all features already described.
 
 
-## Making the chart scrollable
+# Making the chart scrollable
 
 See [view hierachy and transforms](https://github.com/i-schuetz/SwiftCharts/wiki/View-hierarchy-and-transforms#making-the-chart-scrollable).
 
