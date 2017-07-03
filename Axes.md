@@ -162,6 +162,8 @@ public enum AxisLabelsSpaceReservationMode {
 ```
 For example, `.current` will make the chart resize immediately (during the gesture) when there are deltas in the max length of currently presented labels. `maxPresentedSize` will remember the max length presented so far and fix the reserved width by axis to that, minimizing the inner frame "jumps".
 
+#### Warning: `.current` mode currently can lead to misalignments between chart components (e.g. bars don't show correctly aligned with grid/labels), in following setup: 1) Labels (in particular of the y-axis) have different lengths, 2) Combining layers that use a per-element transform matrix (e.g. gridlines, axes, scatter points) with layers that inherit the transform matrix of content view - i.e. scalable `UIView` based layers, like bars (for more details about transform management please visit [this section](https://github.com/i-schuetz/SwiftCharts/wiki/View-hierarchy-and-transforms)) 3) The chart is zoomable/pannable, such that panning across labels with different lengths will cause the content frame continuously to resize. The solution in these cases is to use `maxPresentedSize` or `fixed(CGFloat)` mode.
+
 ### Other settings
 
 #### Label rotation
