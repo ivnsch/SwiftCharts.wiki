@@ -203,7 +203,7 @@ Finally, if we want the axis to be rendered, we have to pass the axis layer to t
 
 #### Hiding axis lines
 
-To hide axis lines, pass 0 as `ChartSettings.axisStrokeWidth` to the chart.
+To hide both axis lines, pass 0 as `ChartSettings.axisStrokeWidth` to the chart. To hide only one of them, you can pass a transparent `lineColor` parameter to `ChartAxisModel` (The latter is admittedly a bit workaround-ish. I may add `axisStrokeWidth` to the axis models too in the future).
 
 #### Hiding an axis layer
 
