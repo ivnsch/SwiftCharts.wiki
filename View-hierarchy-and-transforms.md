@@ -77,4 +77,4 @@ A task to improve this can be found [here](https://github.com/i-schuetz/SwiftCha
 
 ## Elastic zooming and panning (state: "alpha")
 
-This can be set with `ChartSettings.zoomPan`. If true the chart will not stop zooming/panning at the respective limits, but continue normally and return to limits when the gesture stops. Implementation needs improvement though, sometimes doesn't work correctly,
+This can be set with `ChartSettings.zoomPan`. If true the chart will not stop zooming/panning at the respective limits, but continue normally and return to limits when the gesture stops. Implementation needs improvement though, sometimes it doesn't work correctly.
