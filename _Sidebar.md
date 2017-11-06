@@ -41,3 +41,7 @@
 [Plain, grouped](https://github.com/i-schuetz/SwiftCharts/wiki/Bars#grouped-plain-bars)
 
 [Stacked, grouped](https://github.com/i-schuetz/SwiftCharts/wiki/Bars#grouped-stacked-bars)
+
+[Custom views] (https://github.com/i-schuetz/SwiftCharts/wiki/Bars#selection-handling)
+
+[Selection handling] (https://github.com/i-schuetz/SwiftCharts/wiki/Bars#selection-handling)
