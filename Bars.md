@@ -74,3 +74,6 @@ See [view hierachy and transforms](https://github.com/i-schuetz/SwiftCharts/wiki
 
 All bar layers allow to pass a generator that returns instances of `ChartPointViewBar` (or `ChartPointViewBarStacked` in the case of stacked bars), which extends `UIView`. You can subclass these classes to customize the views however you want, allowing to add e.g. outlines, patterns (e.g. for hatched bars) or any other kind of effect.
 
+# Selection handling
+
+It's also possible to pass a tap handler to the bar layers initializer, which is a function that receives the tapped view as a parameter, allowing you to execute any kind of actions, like showing a tooltip or adding effects to the view (change its color, transform, etc). The stacked bars layers have an analogous additional tap handler for the stack frames.
