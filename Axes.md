@@ -182,7 +182,7 @@ OK now we have an axis model. What's next? We have to use it to 1. together with
 
 Sounds a bit complicated, but there's a class called `ChartCoordsSpace` which will do this work for us. What we have to do is simply to pass our axis models, together with the chart frame (i.e. the total frame available to display the chart, axes included), and let it generate the axis layers as well as compute the inner frame. There are also some additional helpers which make life a little more easier when working with standard configurations like one left y-axis and one bottom x-axis. We only have to use `ChartCoordsSpace` directly when working with a non standard configuration, like e.g. 2 y-axis (more about this in the [multiple axis section](https://github.com/i-schuetz/SwiftCharts/wiki/Axes/_edit#multiple-axes)).
 
-For example, to generate the axes layers and inner frame for a typical left x-axis, bottom y-axis chart we need this:
+For example, to generate the axes layers and inner frame for a typical left y-axis, bottom x-axis chart we need this:
 
 ```swift
 let coordsSpace = ChartCoordsSpaceLeftBottomSingleAxis(chartSettings: chartSettings, chartFrame: chartFrame, xModel: xModel, yModel: yModel)
