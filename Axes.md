@@ -150,7 +150,7 @@ Of course, when clipping is disabled, the axis value still disappears when the t
 
 #### Space reservation mode
 
-During a chart transformation (zoom/pan), the labels on the y axis may have different lengths or there may be at times no visible x-axis labels (because they are too far apart and the value generator doesn't generate values in between). The space reservation mode determines how the chart inner frame reacts to this. Here's also the enum with inline explanations should be enough as documentation:
+During a chart transformation (zoom/pan), the labels on the y axis may have different lengths or there may be at times no visible x-axis labels (because they are too far apart and the value generator doesn't generate values in between). The space reservation mode determines how the chart inner frame reacts to this. Here the enum with inline explanations should also be enough as documentation:
 
 ```swift
 public enum AxisLabelsSpaceReservationMode {
