@@ -70,7 +70,7 @@ For grouped and stacked bars there's (surprise!) `ChartGroupedStackedBarsLayer`.
 See [view hierachy and transforms](https://github.com/i-schuetz/SwiftCharts/wiki/View-hierarchy-and-transforms#making-the-chart-scrollable).
 
 
-# Custom bars
+# Custom views
 
 All bar layers allow to pass a generator that returns instances of `ChartPointViewBar` (or `ChartPointViewBarStacked` in the case of stacked bars), which extends `UIView`. You can subclass these classes to customize the views however you want, allowing to add e.g. outlines, patterns (e.g. for hatched bars) or any other kind of effect.
 
